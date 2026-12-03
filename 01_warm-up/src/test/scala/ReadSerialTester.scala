@@ -26,6 +26,41 @@ class ReadSerialTester extends AnyFlatSpec with ChiselScalatestTester {
          *...
          *TODO: Add your testcases here
          */
+      // -------------------------
+      // 1. Reset
+      // -------------------------
+      dut.io.reset_n.poke(1.U)
+      dut.io.rxd.poke(1.U)
+      dut.clock.step()
+      dut.io.reset_n.poke(0.U)
+      // -------------------------
+      // 2. Send start bit
+      // -------------------------
+      dut.io.rxd.poke(0.U)
+      dut.clock.step()
+      // -------------------------
+      // 3. Send 8 data bits
+      // -------------------------
+      val data = BigInt("B2", 16)
+      for (i <- 7 to 0 by -1) {
+        val bit = (data >> i) & 1
+        dut.io.rxd.poke(bit.U)
+        dut.clock.step()
+      }
+      // -------------------------
+      // 4. Check received data
+      // -------------------------
+      dut.io.data.expect(data.U)
+      // -------------------------
+      // 5. Check valid signal
+      // -------------------------
+      dut.io.valid.expect(1.U)
+      // -------------------------
+      // 6. Return to idle
+      // -------------------------
+      dut.io.rxd.poke(1.U)
+      dut.clock.step()
+      dut.io.valid.expect(0.U)
         }
     } 
 }
