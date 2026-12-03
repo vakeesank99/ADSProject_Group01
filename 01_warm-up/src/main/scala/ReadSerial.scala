@@ -9,6 +9,15 @@ package readserial
 import chisel3._
 import chisel3.util._
 
+// object SerialState extends ChiselEnum {
+//   val IDLE, RECEIVE, END = Value
+// }
+object SerialState {
+  val states = Enum(3)
+  val IDLE = states(0)
+  val RECEIVE = states(1)
+  val END = states(2)
+}
 
 /** controller class */
 class Controller extends Module{
@@ -21,32 +30,43 @@ class Controller extends Module{
     val rxd = Input(UInt(1.W))
     val cnt_s = Input(UInt(3.W))
     val cnt_en = Output(UInt(1.W))
-    val valid = Output(UInt(1.W))
+    val valid = Output(Bool())
     })
 
   // internal variables
   /* 
    * TODO: Define internal variables (registers and/or wires), if needed
    */
-  val txn_start = RegInit(0.U(1.W))
+  val state_reg = RegInit(SerialState.IDLE)
 
   io.cnt_en := 0.U
-  io.valid  := 0.U
+  io.valid  := false.B
 
+  // Reset handling
   when(io.reset_n === 1.U){
-    io.cnt_en := 0.U
-    io.valid := 0.U
-    txn_start := 0.U
-  }.elsewhen( (io.rxd === 0.U) && (txn_start === 0.U) ){
-    txn_start := 1.U 
-    io.cnt_en := 1.U
-  }.elsewhen(txn_start === 1.U){
-    io.cnt_en := 1.U
+    state_reg := SerialState.IDLE
+  }.otherwise{
 
-    when(io.cnt_s === 7.U){
-      io.cnt_en := 0.U
-      txn_start := 0.U 
-      io.valid := 1.U
+    switch(state_reg){
+      is(SerialState.IDLE){
+        when(io.rxd === 0.U){
+          state_reg := SerialState.RECEIVE
+        }
+      }
+      is(SerialState.RECEIVE){
+        io.cnt_en := 1.U
+        when(io.cnt_s === 7.U){
+          state_reg := SerialState.END
+        }
+      }
+      is(SerialState.END){
+        io.valid := true.B
+        when(io.rxd === 0.U){
+          state_reg := SerialState.RECEIVE
+        }.otherwise{
+          state_reg := SerialState.IDLE
+        }
+      }
     }
   }
 
@@ -106,7 +126,7 @@ class ShiftRegister extends Module{
    */
     val shift_reg = RegInit(0.U(8.W))
 
-    shift_reg = Cat(shift_reg(6, 0), io.rxd)
+    shift_reg := Cat(shift_reg(6, 0), io.rxd)
 
     io.data := shift_reg
   // functionality
@@ -137,20 +157,34 @@ class ReadSerial extends Module{
     val data = Output(UInt(8.W))
     })
 
-
   // instanciation of modules
   /* 
    * TODO: Instanciate the modules that you need
    */
+  val controller = Module(new Controller)
+  val counter = Module(new Counter)
+  val shiftRegister = Module(new ShiftRegister)
 
   // connections between modules
   /* 
    * TODO: connect the signals between the modules
    */
+  controller.io.reset_n := io.reset_n
+  controller.io.rxd := io.rxd
+  controller.io.cnt_s := counter.io.cnt_s 
+    
+     
+  counter.io.reset_n := io.reset_n
+  counter.io.cnt_en := controller.io.cnt_en  
+    
+  shiftRegister.io.rxd := io.rxd
 
   // global I/O 
   /* 
    * TODO: Describe output behaviour based on the input values and the internal signals
    */
-
+  io.data := 0.U
+  when(controller.io.valid){
+    io.data := shiftRegister.io.data
+  }
 }
