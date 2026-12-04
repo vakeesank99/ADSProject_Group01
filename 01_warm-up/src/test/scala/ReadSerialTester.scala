@@ -26,67 +26,76 @@ class ReadSerialTester extends AnyFlatSpec with ChiselScalatestTester {
          *...
          *TODO: Add your testcases here
          */
-        // 1) Normal Transmission Check
+         
+        // 1) Txn after idle
         dut.io.rxd.poke(1.U)
         dut.clock.step()
         dut.io.rxd.poke(1.U)
         dut.clock.step()
-        
-        // Send start bit (0)
+
         dut.io.rxd.poke(0.U)
         dut.clock.step()
 
-        // Send data byte: 10110010 (MSB first)
-        val data = "b10110010".U(8.W)
+        val data_idle = "b11111111".U(8.W)
 
         for (i <- 0 until 8) {
-          dut.io.rxd.poke(data(7 - i))
+          dut.io.rxd.poke(data_idle(7 - i))
           dut.clock.step()
         }
 
-        // Check received data
-        dut.io.data.expect("b10110010".U)
+        dut.io.data.expect("b11111111".U)// Expect data to be same as Txned
+        dut.io.valid.expect(true.B) // Expect valid to be true after Txn
 
-        // 2) Back to Back Txn Check
-        // Send Immediate start bit (0)
+
+        // 2) Back-to-back Txn: 10100010
         dut.io.rxd.poke(0.U)
         dut.clock.step()
+        dut.io.valid.expect(false.B) // Expect valid not to be up more than a cycle after Txn
 
-        // Send data byte: 10110010 (MSB first)
         val data_new = "b10100010".U(8.W)
 
         for (i <- 0 until 8) {
           dut.io.rxd.poke(data_new(7 - i))
           dut.clock.step()
         }
-        // Check received data
-        dut.io.data.expect("b10100010".U)
 
-        // 3) Normal Transmission Check with Reset inbetween
+        dut.io.data.expect("b10100010".U) // Expect data to be same as Txned
+        dut.io.valid.expect(true.B) // Expect valid to be true after Txn
+
+        // 3) Reset during transmission
         dut.io.rxd.poke(1.U)
         dut.clock.step()
-        dut.io.rxd.poke(1.U)
-        dut.clock.step()
+        dut.io.valid.expect(false.B) // Expect valid not to be up more than a cycle after Txn
 
-        // Transmission
-        // Send start bit (0)
         dut.io.rxd.poke(0.U)
         dut.clock.step()
-
-        // Send data byte: 10110010 (MSB first)
-        val data_new_new = "b10111010".U(8.W)
+        val data = "b10110010".U(8.W)
 
         for (i <- 0 until 4) {
-          dut.io.rxd.poke(data_new_new(7 - i))
+          dut.io.rxd.poke(data(7 - i))
           dut.clock.step()
         }
-        // Reset inbetween Txn
+
         dut.io.reset_n.poke(1.U)
         dut.clock.step()
 
-        // Check received data
-        dut.io.data.expect(0.U)
+        dut.io.valid.expect(false.B)  // Expect valid to be false after reset
 
+        // 4) Transmission after reset
+        dut.io.reset_n.poke(0.U)
+        dut.io.rxd.poke(1.U)
+        dut.clock.step()
+
+        dut.io.rxd.poke(0.U)
+        dut.clock.step()
+
+        for (i <- 0 until 8) {
+          dut.io.rxd.poke(data(7 - i))
+          dut.clock.step()
+        }
+
+        dut.io.data.expect("b10110010".U) // Expect data to be same as Txned
+        dut.io.valid.expect(true.B) // Expect valid to be true after Txn
         }
     } 
 }

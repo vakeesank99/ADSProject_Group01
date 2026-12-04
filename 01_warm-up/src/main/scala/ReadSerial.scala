@@ -155,6 +155,7 @@ class ReadSerial extends Module{
     val reset_n = Input(UInt(1.W))
     val rxd = Input(UInt(1.W))
     val data = Output(UInt(8.W))
+    val valid = Output(Bool())
     })
 
   // instanciation of modules
@@ -171,9 +172,8 @@ class ReadSerial extends Module{
    */
   controller.io.reset_n := io.reset_n
   controller.io.rxd := io.rxd
-  controller.io.cnt_s := counter.io.cnt_s 
-    
-     
+  controller.io.cnt_s := counter.io.cnt_s
+  
   counter.io.reset_n := io.reset_n
   counter.io.cnt_en := controller.io.cnt_en  
     
@@ -183,8 +183,6 @@ class ReadSerial extends Module{
   /* 
    * TODO: Describe output behaviour based on the input values and the internal signals
    */
-  io.data := 0.U
-  when(controller.io.valid){
-    io.data := shiftRegister.io.data
-  }
+  io.data := shiftRegister.io.data
+  io.valid := controller.io.valid
 }
