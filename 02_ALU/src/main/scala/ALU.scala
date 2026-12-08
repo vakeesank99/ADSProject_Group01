@@ -12,13 +12,45 @@ import chisel3.util._
 import chisel3.experimental.ChiselEnum
 
 //ToDo: define AluOp Enum
+// object SerialState extends ChiselEnum {
+//   val IDLE, RECEIVE, END = Value
+// }
+object ALUOp {
+  val operation = Enum(11)
+  val  ADD   = operation(0)
+  val  SUB   = operation(1)
+  val  AND   = operation(2)
+  val  OR    = operation(3)
+  val  XOR   = operation(4)
+  val  SLL   = operation(5)
+  val  SRL   = operation(6)
+  val  SRA   = operation(7)
+  val  SLT   = operation(8)
+  val  SLTU  = operation(9)
+  val  PASSB = operation(10)
+
+}
 
 class ALU extends Module {
   
   val io = IO(new Bundle {
     //ToDo: define IOs
+    val reset_n = Input(UInt(1.W))  
+    val operandA = Input(UInt(5.W))  
+    val operandB = Input(UInt(5.W))  
+    val operation = Input(UInt(5.W))  
+    val aluResult = Output(UInt(5.W))  
   })
-
+  
   //ToDo: implement ALU functionality according to the task specification
+  // Reset handling
+  when(io.reset_n === 1.U){
+    state_reg := 
+  }.otherwise{
+
+    switch(operation){
+      is(ADD){
+        }
+      }
 
 }
