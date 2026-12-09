@@ -36,21 +36,53 @@ class ALU extends Module {
   val io = IO(new Bundle {
     //ToDo: define IOs
     val reset_n = Input(UInt(1.W))  
-    val operandA = Input(UInt(5.W))  
-    val operandB = Input(UInt(5.W))  
-    val operation = Input(UInt(5.W))  
-    val aluResult = Output(UInt(5.W))  
+    val operandA = Input(UInt(32.W))  
+    val operandB = Input(UInt(32.W))  
+    val operation= Input(UInt(4.W))  
+    val aluResult = Output(UInt(32.W))  
   })
   
   //ToDo: implement ALU functionality according to the task specification
   // Reset handling
   when(io.reset_n === 1.U){
-    state_reg := 
+    io.aluResult := 0.U;
   }.otherwise{
+    io.aluResult := 0.U; //defalut value
 
-    switch(operation){
-      is(ADD){
+    switch(io.operation){
+      is(ALUOp.ADD){
+        io.aluResult := io.operandA + io.operandB;
+        }     
+      is(ALUOp.SUB){
+        io.aluResult := io.operandA - io.operandB;
         }
+      is(ALUOp.AND){
+        io.aluResult := io.operandA & io.operandB;
+        }
+      is(ALUOp.OR){
+        io.aluResult := io.operandA | io.operandB;
+        }
+      is(ALUOp.XOR){
+        io.aluResult := io.operandA ^ io.operandB;
+        }
+      is(ALUOp.SLL){
+        io.aluResult := io.operandA + io.operandB;
+        }
+      is(ALUOp.SRL){
+        io.aluResult := io.operandA + io.operandB;
+        }
+      is(ALUOp.SRA){
+        io.aluResult := io.operandA + io.operandB;
+        }
+      is(ALUOp.SLT){
+        io.aluResult := io.operandA + io.operandB;
+        }
+      is(ALUOp.SLTU){
+        io.aluResult := io.operandA + io.operandB;
       }
-
+      is(ALUOp.PASSB){
+        io.aluResult := io.operandB;
+      }
+    }
+  }
 }
