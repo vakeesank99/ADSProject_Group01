@@ -26,8 +26,12 @@ class alu_seq_item extends uvm_sequence_item;
     `uvm_object_utils_end
     //ToDo: add constraint for operation field
     constraint aluOp {
-	operation inside ALUOp;
+        operation inside {
+            ADD, SUB, AND, OR, XOR,
+            SLL, SRL, SRA, SLT, SLTU, PASSB
+        };
     }
+
     virtual function string convert2str();
         return $sformatf("operandA: 0x%0x, operandB: 0x%0x, operation: %0p, aluResult: 0x%0x", operandA, operandB, operation, aluResult);
     endfunction
