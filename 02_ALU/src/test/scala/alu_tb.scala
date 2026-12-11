@@ -17,7 +17,7 @@ class ALUAddTest extends AnyFlatSpec with ChiselScalatestTester {
     test(new ALU).withAnnotations(Seq(WriteVcdAnnotation)) { dut =>
       dut.clock.setTimeout(0)
 
-      dut.io.reset_n.poke(0.U)
+      
 
       dut.io.operandA.poke(10.U)
       dut.io.operandB.poke(10.U)
@@ -44,7 +44,7 @@ class ALUSubTest extends AnyFlatSpec with ChiselScalatestTester {
   "ALU_Sub_Tester" should "test SUB operation" in {
     test(new ALU).withAnnotations(Seq(WriteVcdAnnotation)) { dut =>
       dut.clock.setTimeout(0)
-      dut.io.reset_n.poke(0.U)
+      
 
       dut.io.operandA.poke(20.U)
       dut.io.operandB.poke(10.U)
@@ -70,7 +70,7 @@ class ALUSubTest extends AnyFlatSpec with ChiselScalatestTester {
 class ALUAndTest extends AnyFlatSpec with ChiselScalatestTester {
   "ALU_And_Tester" should "test AND operation" in {
     test(new ALU) { dut =>
-      dut.io.reset_n.poke(0.U)
+      
 
       dut.io.operandA.poke("hF0F0".U)
       dut.io.operandB.poke("h0FF0".U)
@@ -88,7 +88,7 @@ class ALUAndTest extends AnyFlatSpec with ChiselScalatestTester {
 class ALUOrTest extends AnyFlatSpec with ChiselScalatestTester {
   "ALU_Or_Tester" should "test OR operation" in {
     test(new ALU) { dut =>
-      dut.io.reset_n.poke(0.U)
+      
 
       dut.io.operandA.poke("hF0F0".U)
       dut.io.operandB.poke("h0F0F".U)
@@ -106,7 +106,7 @@ class ALUOrTest extends AnyFlatSpec with ChiselScalatestTester {
 class ALUXorTest extends AnyFlatSpec with ChiselScalatestTester {
   "ALU_Xor_Tester" should "test XOR operation" in {
     test(new ALU) { dut =>
-      dut.io.reset_n.poke(0.U)
+      
 
       dut.io.operandA.poke("hFFFF".U)
       dut.io.operandB.poke("h0F0F".U)
@@ -124,7 +124,7 @@ class ALUXorTest extends AnyFlatSpec with ChiselScalatestTester {
 class ALUSllTest extends AnyFlatSpec with ChiselScalatestTester {
   "ALU_SLL_Tester" should "test SLL operation" in {
     test(new ALU) { dut =>
-      dut.io.reset_n.poke(0.U)
+      
 
       dut.io.operandA.poke(1.U)
       dut.io.operandB.poke(1.U)
@@ -146,7 +146,7 @@ class ALUSllTest extends AnyFlatSpec with ChiselScalatestTester {
 class ALUSrlTest extends AnyFlatSpec with ChiselScalatestTester {
   "ALU_SRL_Tester" should "test SRL operation" in {
     test(new ALU) { dut =>
-      dut.io.reset_n.poke(0.U)
+      
 
       dut.io.operandA.poke("h80000000".U)
       dut.io.operandB.poke(1.U)
@@ -164,7 +164,7 @@ class ALUSrlTest extends AnyFlatSpec with ChiselScalatestTester {
 class ALUSraTest extends AnyFlatSpec with ChiselScalatestTester {
   "ALU_SRA_Tester" should "test SRA operation" in {
     test(new ALU) { dut =>
-      dut.io.reset_n.poke(0.U)
+      
 
       dut.io.operandA.poke("h80000000".U)
       dut.io.operandB.poke(1.U)
@@ -182,7 +182,7 @@ class ALUSraTest extends AnyFlatSpec with ChiselScalatestTester {
 class ALUSltTest extends AnyFlatSpec with ChiselScalatestTester {
   "ALU_SLT_Tester" should "test SLT operation" in {
     test(new ALU) { dut =>
-      dut.io.reset_n.poke(0.U)
+      
 
       dut.io.operandA.poke(10.U)
       dut.io.operandB.poke(20.U)
@@ -204,7 +204,7 @@ class ALUSltTest extends AnyFlatSpec with ChiselScalatestTester {
 class ALUSltuTest extends AnyFlatSpec with ChiselScalatestTester {
   "ALU_SLTU_Tester" should "test SLTU operation" in {
     test(new ALU) { dut =>
-      dut.io.reset_n.poke(0.U)
+      
 
       dut.io.operandA.poke(10.U)
       dut.io.operandB.poke(20.U)
@@ -226,7 +226,7 @@ class ALUSltuTest extends AnyFlatSpec with ChiselScalatestTester {
 class ALUPassbTest extends AnyFlatSpec with ChiselScalatestTester {
   "ALU_PASSB_Tester" should "test PASSB operation" in {
     test(new ALU) { dut =>
-      dut.io.reset_n.poke(0.U)
+      
 
       dut.io.operandA.poke(10.U)
       dut.io.operandB.poke(20.U)
