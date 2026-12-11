@@ -69,7 +69,7 @@ class ALUSubTest extends AnyFlatSpec with ChiselScalatestTester {
 // Test AND operation
 class ALUAndTest extends AnyFlatSpec with ChiselScalatestTester {
   "ALU_And_Tester" should "test AND operation" in {
-    test(new ALU) { dut =>
+    test(new ALU).withAnnotations(Seq(WriteVcdAnnotation)) { dut =>
       
 
       dut.io.operandA.poke("hF0F0".U)
@@ -87,7 +87,7 @@ class ALUAndTest extends AnyFlatSpec with ChiselScalatestTester {
 // Test OR operation
 class ALUOrTest extends AnyFlatSpec with ChiselScalatestTester {
   "ALU_Or_Tester" should "test OR operation" in {
-    test(new ALU) { dut =>
+    test(new ALU).withAnnotations(Seq(WriteVcdAnnotation)) { dut =>
       
 
       dut.io.operandA.poke("hF0F0".U)
@@ -105,7 +105,7 @@ class ALUOrTest extends AnyFlatSpec with ChiselScalatestTester {
 // Test XOR operation
 class ALUXorTest extends AnyFlatSpec with ChiselScalatestTester {
   "ALU_Xor_Tester" should "test XOR operation" in {
-    test(new ALU) { dut =>
+    test(new ALU).withAnnotations(Seq(WriteVcdAnnotation)) { dut =>
       
 
       dut.io.operandA.poke("hFFFF".U)
@@ -123,7 +123,7 @@ class ALUXorTest extends AnyFlatSpec with ChiselScalatestTester {
 // Test SLL operation
 class ALUSllTest extends AnyFlatSpec with ChiselScalatestTester {
   "ALU_SLL_Tester" should "test SLL operation" in {
-    test(new ALU) { dut =>
+    test(new ALU).withAnnotations(Seq(WriteVcdAnnotation)) { dut =>
       
 
       dut.io.operandA.poke(1.U)
@@ -145,7 +145,7 @@ class ALUSllTest extends AnyFlatSpec with ChiselScalatestTester {
 // Test SRL operation
 class ALUSrlTest extends AnyFlatSpec with ChiselScalatestTester {
   "ALU_SRL_Tester" should "test SRL operation" in {
-    test(new ALU) { dut =>
+    test(new ALU).withAnnotations(Seq(WriteVcdAnnotation)) { dut =>
       
 
       dut.io.operandA.poke("h80000000".U)
@@ -163,7 +163,7 @@ class ALUSrlTest extends AnyFlatSpec with ChiselScalatestTester {
 // Test SRA operation
 class ALUSraTest extends AnyFlatSpec with ChiselScalatestTester {
   "ALU_SRA_Tester" should "test SRA operation" in {
-    test(new ALU) { dut =>
+    test(new ALU).withAnnotations(Seq(WriteVcdAnnotation)) { dut =>
       
 
       dut.io.operandA.poke("h80000000".U)
@@ -181,7 +181,7 @@ class ALUSraTest extends AnyFlatSpec with ChiselScalatestTester {
 // Test SLT operation
 class ALUSltTest extends AnyFlatSpec with ChiselScalatestTester {
   "ALU_SLT_Tester" should "test SLT operation" in {
-    test(new ALU) { dut =>
+    test(new ALU).withAnnotations(Seq(WriteVcdAnnotation)) { dut =>
       
 
       dut.io.operandA.poke(10.U)
@@ -203,7 +203,7 @@ class ALUSltTest extends AnyFlatSpec with ChiselScalatestTester {
 // Test SLTU operation
 class ALUSltuTest extends AnyFlatSpec with ChiselScalatestTester {
   "ALU_SLTU_Tester" should "test SLTU operation" in {
-    test(new ALU) { dut =>
+    test(new ALU).withAnnotations(Seq(WriteVcdAnnotation)) { dut =>
       
 
       dut.io.operandA.poke(10.U)
@@ -225,7 +225,7 @@ class ALUSltuTest extends AnyFlatSpec with ChiselScalatestTester {
 // Test PASSB operation
 class ALUPassbTest extends AnyFlatSpec with ChiselScalatestTester {
   "ALU_PASSB_Tester" should "test PASSB operation" in {
-    test(new ALU) { dut =>
+    test(new ALU).withAnnotations(Seq(WriteVcdAnnotation)) { dut =>
       
 
       dut.io.operandA.poke(10.U)
