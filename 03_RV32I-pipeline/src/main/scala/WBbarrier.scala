@@ -31,5 +31,20 @@ import chisel3._
 // -----------------------------------------
 // WB-Barrier
 // -----------------------------------------
+class WBBarrier extends Module {
+  
+  val io = IO(new Bundle {
+    val inCheckRes = Input(UInt(32.W))
+    val inXcptInvalid = Input(Bool())
+    val outCheckRes = Output(UInt(32.W))
+    val outXcptInvalid = Output(Bool())
+  })
+    val CheckRes = RegInit(0.U(32.W))
+    val XcptInvalid = RegInit(false.B)
 
-//ToDo: Add your implementation according to the specification above here 
+    CheckRes := io.inCheckRes
+    XcptInvalid := io.inXcptInvalid
+    io.outCheckRes := CheckRes
+    io.outXcptInvalid := XcptInvalid
+    
+}

@@ -38,5 +38,36 @@ import uopc._
 // -----------------------------------------
 // ID-Barrier
 // -----------------------------------------
+class IDBarrier extends Module {
+  val io = IO(new Bundle {
+    val inUOP = Input(UInt(5.W))
+    val inRD = Input(UInt(5.W))
+    val inOperandA = Input(UInt(32.W))
+    val inOperandB = Input(UInt(32.W))
+    val inXcptInvalid = Input(Bool())
 
-//ToDo: Add your implementation according to the specification above here 
+    val outUOP = Output(UInt(5.W))
+    val outRD = Output(UInt(5.W))
+    val outOperandA = Output(UInt(32.W))
+    val outOperandB = Output(UInt(32.W))
+    val outXcptInvalid = Output(Bool())
+  })
+
+    val UOP = RegInit(0.U(5.W))
+    val RD = RegInit(0.U(5.W))
+    val OperandA = RegInit(0.U(32.W))
+    val OperandB = RegInit(0.U(32.W))
+    val XcptInvalid = RegInit(false.B)
+
+    UOP := io.inUOP
+    RD := io.inRD
+    OperandA := io.inOperandA
+    OperandB := io.inOperandB
+    XcptInvalid := io.inXcptInvalid
+
+    io.outUOP := UOP
+    io.outRD := RD
+    io.outOperandA := OperandA
+    io.outOperandB := OperandB
+    io.outXcptInvalid := XcptInvalid
+}
