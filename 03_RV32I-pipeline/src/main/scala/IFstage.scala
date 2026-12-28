@@ -41,9 +41,15 @@ import chisel3.util.experimental.loadMemoryFromFile
 
 class IF (BinaryFile: String) extends Module {
   val io = IO(new Bundle {
-    // ToDo: Add I/O ports
+    val instr = Output(UInt(32.W))
   })
+    val pc = RegInit(0.U(32.W))
+    val imem = Mem(4096, UInt(32.W))
 
-//ToDo: Add your implementation according to the specification above here 
-  
+    loadMemoryFromFile(imem, BinaryFile)
+
+    //ToDo: Add your implementation according to the specification above here 
+    io.instr := imem(pc >> 2.U) // Fetch memory instr divided by 4 as word aligned
+    pc := pc + 4.U // Increment PC by 4 for word-aligned addressing
+
 }

@@ -58,9 +58,56 @@ import uopc._
 
 class PipelinedRV32Icore (BinaryFile: String) extends Module {
   val io = IO(new Bundle {
-    //ToDo: Add I/O ports
+    val check_res = Output(UInt(32.W)) 
+    val exception = Output(Bool())
   })
+    val Reg_File = Module(new regFile) 
 
-//ToDo: Add your implementation according to the specification above here 
-
+    val IF_Stage = Module(new IF(BinaryFile))
+    val IF_Barrier = Module(new IFBarrier)
+    val ID_Stage = Module(new ID)
+    val ID_Barrier = Module(new IDBarrier)
+    val EX_Stage = Module(new EX)
+    val EX_Barrier = Module(new EXBarrier)
+    val MEM_Stage = Module(new MEM)
+    val MEM_Barrier = Module( new MEMBarrier)
+    val WB_Stage = Module(new WB)
+    val WB_Barrier = Module( new WBBarrier)
+     
+    // IF
+    IF_Barrier.io.inInstr := IF_Stage.io.instr
+    // ID
+    ID_Stage.io.instr := IF_Barrier.io.outInstr
+    Reg_File.io.req_1 := ID_Stage.io.regFileReq_A
+    ID_Stage.io.regFileResp_A := Reg_File.io.resp_1
+    Reg_File.io.req_2 := ID_Stage.io.regFileReq_B
+    ID_Stage.io.regFileResp_B := Reg_File.io.resp_2    
+    ID_Barrier.io.inUOP  := ID_Stage.io.uop
+    ID_Barrier.io.inRD := ID_Stage.io.rd
+    ID_Barrier.io.inOperandA := ID_Stage.io.operandA
+    ID_Barrier.io.inOperandB := ID_Stage.io.operandB
+    ID_Barrier.io.inXcptInvalid := ID_Stage.io.XcptInvalid
+    // EX
+    EX_Stage.io.UOP := ID_Barrier.io.outUOP
+    EX_Stage.io.RD := ID_Barrier.io.outRD
+    EX_Stage.io.OperandA := ID_Barrier.io.outOperandA
+    EX_Stage.io.OperandB := ID_Barrier.io.outOperandB
+    EX_Stage.io.XcptInvalid := ID_Barrier.io.outXcptInvalid
+    EX_Barrier.io.inAluResult := EX_Stage.io.aluResult
+    EX_Barrier.io.inRD := EX_Stage.io.regDest
+    EX_Barrier.io.inXcptInvalid := EX_Stage.io.exception
+    // MEM
+    MEM_Barrier.io.inAluResult  := EX_Barrier.io.outAluResult
+    MEM_Barrier.io.inRD := EX_Barrier.io.outRD
+    MEM_Barrier.io.inException  := EX_Barrier.io.outXcptInvalid
+    //WB
+    WB_Stage.io.aluResult := MEM_Barrier.io.outAluResult
+    WB_Stage.io.rd := MEM_Barrier.io.outRD
+    WB_Stage.io.inexception := MEM_Barrier.io.outException
+    Reg_File.io.req_3 := WB_Stage.io.regFileReq
+    WB_Barrier.io.inCheckRes := WB_Stage.io.check_res
+    WB_Barrier.io.inXcptInvalid := WB_Stage.io.outexception
+    // FINAL
+    io.check_res := WB_Barrier.io.outCheckRes
+    io.exception := WB_Barrier.io.outXcptInvalid
 }

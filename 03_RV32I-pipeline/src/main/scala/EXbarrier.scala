@@ -33,6 +33,26 @@ import chisel3._
 // -----------------------------------------
 // EX-Barrier
 // -----------------------------------------
+class EXBarrier extends Module {
+  
+  val io = IO(new Bundle {
+    val inAluResult = Input(UInt(32.W))
+    val inRD = Input(UInt(5.W))
+    val inXcptInvalid = Input(Bool())
 
-//ToDo: Add your implementation according to the specification above here 
+    val outAluResult = Output(UInt(32.W))
+    val outRD = Output(UInt(5.W))
+    val outXcptInvalid = Output(Bool())
+  })
+    val aluResult = RegInit(0.U(32.W))
+    val rd = RegInit(0.U(5.W))
+    val exception = RegInit(false.B)
 
+    aluResult := io.inAluResult
+    rd := io.inRD
+    exception := io.inXcptInvalid
+
+    io.outAluResult := aluResult
+    io.outRD := rd
+    io.outXcptInvalid := exception
+}
